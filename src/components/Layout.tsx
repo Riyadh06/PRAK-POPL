@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import {
+  IconBot,
   IconCalendar,
   IconClock,
   IconDashboard,
@@ -19,6 +20,7 @@ const links = [
   { to: '/tugas', label: 'Tugas', icon: IconTasks, end: false },
   { to: '/pomodoro', label: 'Pomodoro', icon: IconTimer, end: false },
   { to: '/progres', label: 'Progres', icon: IconStats, end: false },
+  { to: '/asisten', label: 'StudyTrack AI', icon: IconBot, end: false },
 ];
 
 export default function Layout() {

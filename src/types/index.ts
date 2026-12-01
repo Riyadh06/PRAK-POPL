@@ -45,3 +45,59 @@ export interface WeeklyPoint {
   menit: number;
   jam: number;
 }
+
+export type ChatRole = 'user' | 'model';
+
+export interface ChatMessage {
+  id: string;
+  role: ChatRole;
+  text: string;
+  createdAt: string;
+  isError?: boolean;
+}
+
+export interface ChatSession {
+  id: string;
+  title: string;
+  updatedAt: string;
+  messages: ChatMessage[];
+}
+
+export interface StudyContextPayload {
+  currentDateLabel: string;
+  currentTime: string;
+  todayDayName: string;
+  tasks: {
+    id: string;
+    title: string;
+    courseName: string;
+    deadline: string;
+    deadlineLabel: string;
+    priority: TaskPriority;
+    status: TaskStatus;
+  }[];
+  courses: {
+    id: string;
+    name: string;
+    dayName: string;
+    start: string;
+    end: string;
+    room: string;
+    isToday: boolean;
+    isOngoing: boolean;
+  }[];
+  pomodoro: {
+    todayMinutes: number;
+    todaySessions: number;
+    weeklyMinutes: number;
+    weeklyHours: number;
+    totalSessions: number;
+    dailyBreakdown: { label: string; minutes: number }[];
+  };
+  taskStats: {
+    total: number;
+    pending: number;
+    inProgress: number;
+    done: number;
+  };
+}

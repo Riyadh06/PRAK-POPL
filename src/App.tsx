@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import AIAssistantContainer from './features/ai/AIAssistantContainer';
 import DashboardContainer from './features/dashboard/DashboardContainer';
 import PomodoroContainer from './features/pomodoro/PomodoroContainer';
 import ScheduleContainer from './features/schedule/ScheduleContainer';
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="tugas" element={<TaskListContainer />} />
         <Route path="pomodoro" element={<PomodoroContainer />} />
         <Route path="progres" element={<StatsContainer />} />
+        <Route path="asisten" element={<AIAssistantContainer />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
